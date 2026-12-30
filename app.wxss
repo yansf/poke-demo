@@ -1,0 +1,26 @@
+/* app.wxss */
+page {
+  background-color: #f1f4fb;
+  color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+view,
+text,
+input,
+button,
+image {
+  box-sizing: border-box;
+}
+
+button::after {
+  border: none;
+}
+
+.container {
+  min-height: 100vh;
+  padding: 20rpx 28rpx 56rpx;
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="14">
+    <circle cx="90" cy="90" r="74"/>
+    <line x1="16" y1="90" x2="62" y2="90"/>
+    <line x1="118" y1="90" x2="164" y2="90"/>
+    <circle cx="90" cy="90" r="24"/>
+  </g>
+  <circle cx="90" cy="90" r="10" fill="#ffffff" fill-opacity="0.2"/>
+</svg>

@@ -1,0 +1,216 @@
+<!-- pages/index/index.wxml -->
+<view class="container index-container">
+  <!-- Modern Illustrated Hero Header -->
+  <view class="hero-card">
+    <image class="hero-bg-img" src="/assets/hero-banner.jpg" mode="aspectFill" />
+    <view class="hero-scrim"></view>
+    <view class="hero-content">
+      <view class="hero-eyebrow">POKÉDEX · GRAPHQL</view>
+      <view class="hero-title">Pokémon Species</view>
+      <view class="hero-subtitle">Discover colors, capture rates, abilities</view>
+    </view>
+  </view>
+
+  <!-- Floating Search Bar overlapping the hero bottom edge -->
+  <view class="search-bar">
+    <view class="input-wrap">
+      <image class="search-icon" src="/assets/search-icon.svg" mode="aspectFit" />
+      <input
+        class="search-input"
+        type="text"
+        value="{{inputValue}}"
+        placeholder="Search species (e.g. char, pika)"
+        placeholder-class="search-placeholder"
+        confirm-type="search"
+        bindinput="handleInputChange"
+        bindconfirm="handleSearchTap"
+      />
+      <view
+        wx:if="{{inputValue.length > 0}}"
+        class="clear-btn"
+        bindtap="handleClearInput"
+      >×</view>
+    </view>
+
+    <button
+      class="search-btn {{canSearch ? 'search-btn--active' : 'search-btn--disabled'}}"
+      disabled="{{!canSearch || loading}}"
+      bindtap="handleSearchTap"
+    >Search</button>
+  </view>
+
+  <!-- Idle state with illustration & colorful suggestion chips -->
+  <view wx:if="{{!hasSearched}}" class="explore-card">
+    <image class="spot-illustration" src="/assets/empty-search.jpg" mode="aspectFit" />
+    <view class="explore-title">Ready to explore?</view>
+    <view class="explore-desc">Enter any part of a Pokémon species name, or tap a popular pick below.</view>
+    <view class="suggestions-list">
+      <view
+        wx:for="{{suggestions}}"
+        wx:key="keyword"
+        class="suggestion-chip"
+        style="background-color: {{item.bg}}; border-color: {{item.border}}; color: {{item.text}};"
+        data-keyword="{{item.keyword}}"
+        bindtap="handleSuggestionTap"
+      >
+        <view class="suggestion-dot" style="background-color: {{item.dotColor}};"></view>
+        <view class="suggestion-label">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Loading state with animated Pokéball -->
+  <view wx:if="{{loading}}" class="state-card">
+    <view class="loading-ring">
+      <image class="loading-img" src="/assets/loading.svg" mode="aspectFit" />
+    </view>
+    <view class="state-title">Searching PokéAPI…</view>
+    <view class="state-desc">Finding species matching "{{activeKeyword}}"</view>
+  </view>
+
+  <!-- Error state -->
+  <view wx:elif="{{errorMsg}}" class="state-card state-card--error">
+    <view class="state-title state-title--error">Unable to load results</view>
+    <view class="state-desc">{{errorMsg}}</view>
+    <button class="retry-btn" bindtap="handleRetry">Try Again</button>
+  </view>
+
+  <!-- Empty state with spot illustration -->
+  <view wx:elif="{{hasSearched && results.length === 0}}" class="state-card">
+    <image class="spot-illustration" src="/assets/empty-search.jpg" mode="aspectFit" />
+    <view class="state-title">No species found</view>
+    <view class="state-desc">No Pokémon species matched "{{activeKeyword}}". Try one of these:</view>
+    <view class="suggestions-list suggestions-list--compact">
+      <view
+        wx:for="{{suggestions}}"
+        wx:key="keyword"
+        class="suggestion-chip"
+        style="background-color: {{item.bg}}; border-color: {{item.border}}; color: {{item.text}};"
+        data-keyword="{{item.keyword}}"
+        bindtap="handleSuggestionTap"
+      >
+        <view class="suggestion-dot" style="background-color: {{item.dotColor}};"></view>
+        <view class="suggestion-label">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Search results -->
+  <view wx:elif="{{results.length > 0}}" class="results-section">
+    <view class="results-meta">
+      <view class="results-meta-text">
+        Found <text class="meta-strong">{{totalCount}}</text> species for "{{activeKeyword}}"
+      </view>
+      <view class="results-meta-page">Page {{page}} / {{totalPages}}</view>
+    </view>
+
+    <view class="species-list">
+      <view
+        wx:for="{{results}}"
+        wx:for-item="species"
+        wx:for-index="speciesIndex"
+        wx:key="id"
+        class="species-card"
+        style="background-color: {{species.colorTheme.backgroundColor}}; background-image: {{species.colorTheme.gradient}}; color: {{species.colorTheme.textColor}}; border-color: {{species.colorTheme.borderColor}}; box-shadow: 0 14rpx 30rpx {{species.colorTheme.shadowColor}};"
+      >
+        <!-- Decorative Pokéball watermark -->
+        <image class="card-watermark" src="/assets/pokeball-watermark.svg" mode="aspectFit" />
+
+        <!-- Top row: info + official artwork -->
+        <view class="species-top">
+          <view class="species-info">
+            <view class="species-badges">
+              <view
+                class="species-id-pill"
+                style="background-color: {{species.colorTheme.chipBg}}; color: {{species.colorTheme.chipText}}; border-color: {{species.colorTheme.chipBorder}};"
+              >#{{species.id}}</view>
+              <view
+                class="color-badge"
+                style="background-color: {{species.colorTheme.chipBg}}; color: {{species.colorTheme.chipText}}; border-color: {{species.colorTheme.chipBorder}};"
+              >{{species.colorName}}</view>
+            </view>
+
+            <view class="species-name">{{species.name}}</view>
+
+            <view class="capture-block">
+              <view class="capture-row" style="color: {{species.colorTheme.subTextColor}};">
+                <view>Capture Rate</view>
+                <view class="capture-value" style="color: {{species.colorTheme.textColor}};">{{species.captureRate}} / 255</view>
+              </view>
+              <view class="capture-track" style="background-color: {{species.colorTheme.trackBg}};">
+                <view
+                  class="capture-fill"
+                  style="width: {{species.captureRatePercent}}%; background-color: {{species.colorTheme.fillBg}};"
+                ></view>
+              </view>
+            </view>
+          </view>
+
+          <!-- Official Pokémon artwork inside soft frosted orb -->
+          <view class="artwork-orb" style="background-color: {{species.colorTheme.orbBg}};">
+            <image
+              class="species-artwork"
+              src="{{species.artworkUrl}}"
+              mode="aspectFit"
+              lazy-load="true"
+              data-index="{{speciesIndex}}"
+              binderror="handleArtworkError"
+            />
+          </view>
+        </view>
+
+        <!-- Clickable Pokémons under this species -->
+        <view class="pokemon-section">
+          <view class="pokemon-label" style="color: {{species.colorTheme.subTextColor}};">Pokémons ({{species.pokemons.length}})</view>
+          <view class="pokemon-list">
+            <view
+              wx:for="{{species.pokemons}}"
+              wx:for-item="pokemon"
+              wx:for-index="pokemonIndex"
+              wx:key="id"
+              class="pokemon-chip"
+              style="background-color: {{species.colorTheme.chipBg}}; color: {{species.colorTheme.chipText}}; border-color: {{species.colorTheme.chipBorder}};"
+              data-species-index="{{speciesIndex}}"
+              data-pokemon-index="{{pokemonIndex}}"
+              bindtap="handlePokemonTap"
+            >
+              <view class="pokemon-chip-name">{{pokemon.name}}</view>
+              <view class="pokemon-chip-arrow">›</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Pagination controls -->
+    <view class="pagination">
+      <button
+        class="page-btn {{page <= 1 ? 'page-btn--disabled' : ''}}"
+        disabled="{{page <= 1}}"
+        bindtap="handlePrevPage"
+      >← Prev</button>
+
+      <view class="page-indicator">
+        <view class="page-indicator-main">{{page}}</view>
+        <view class="page-indicator-sep">/</view>
+        <view class="page-indicator-total">{{totalPages}}</view>
+      </view>
+
+      <button
+        class="page-btn {{page >= totalPages ? 'page-btn--disabled' : ''}}"
+        disabled="{{page >= totalPages}}"
+        bindtap="handleNextPage"
+      >Next →</button>
+    </view>
+  </view>
+
+  <!-- First-launch welcome modal -->
+  <welcome-modal
+    visible="{{showWelcome}}"
+    bind:confirm="handleWelcomeConfirm"
+  />
+
+  <view class="foot">
+    @fuzzy search power by pokeapi graphql service
+  </view>
+</view>

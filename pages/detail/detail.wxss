@@ -1,0 +1,304 @@
+/* pages/detail/detail.wxss */
+.detail-container {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+  padding-top: 16rpx;
+}
+
+.detail-card {
+  background-color: #ffffff;
+  border-radius: 32rpx;
+  overflow: hidden;
+  border: 1rpx solid #e2e8f0;
+  box-shadow: 0 16rpx 40rpx rgba(15, 23, 42, 0.08);
+}
+
+/* Vibrant hero banner */
+.detail-hero {
+  position: relative;
+  padding: 30rpx 32rpx 68rpx;
+  overflow: hidden;
+}
+
+.hero-watermark {
+  position: absolute;
+  right: -52rpx;
+  top: -36rpx;
+  width: 280rpx;
+  height: 280rpx;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.banner-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.banner-id,
+.banner-color {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid transparent;
+}
+
+.banner-id {
+  font-variant-numeric: tabular-nums;
+}
+
+.banner-color {
+  text-transform: capitalize;
+}
+
+.hero-artwork-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin: 8rpx 0 22rpx;
+}
+
+.hero-artwork-orb {
+  width: 288rpx;
+  height: 288rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20rpx 44rpx rgba(15, 23, 42, 0.14);
+}
+
+.hero-artwork {
+  width: 256rpx;
+  height: 256rpx;
+}
+
+.banner-name {
+  position: relative;
+  z-index: 1;
+  font-size: 52rpx;
+  font-weight: 800;
+  text-transform: capitalize;
+  text-align: center;
+  line-height: 1.12;
+  margin-bottom: 18rpx;
+  word-break: break-word;
+}
+
+.banner-pills {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23rpx;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: capitalize;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid transparent;
+}
+
+/* Floating detail sheet overlapping hero bottom */
+.detail-sheet {
+  position: relative;
+  z-index: 2;
+  background-color: #ffffff;
+  border-radius: 32rpx 32rpx 0 0;
+  margin-top: -36rpx;
+  padding: 36rpx 30rpx 34rpx;
+}
+
+.stat-panel {
+  background-color: #f8fafc;
+  border: 1rpx solid #e2e8f0;
+  border-radius: 22rpx;
+  padding: 22rpx 24rpx;
+  margin-bottom: 30rpx;
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+
+.stat-title {
+  font-size: 24rpx;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1rpx;
+  color: #64748b;
+}
+
+.stat-score {
+  font-size: 26rpx;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-track {
+  height: 14rpx;
+  background-color: #e2e8f0;
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  border-radius: 999rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 18rpx;
+}
+
+.section-title {
+  font-size: 26rpx;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.2rpx;
+  color: #334155;
+}
+
+.section-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42rpx;
+  height: 36rpx;
+  padding: 0 12rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.abilities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.ability-item {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 20rpx 22rpx;
+  background-color: #f8fafc;
+  border: 1rpx solid #e2e8f0;
+  border-radius: 20rpx;
+}
+
+.ability-index {
+  width: 52rpx;
+  height: 52rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 800;
+  line-height: 1;
+  border-radius: 16rpx;
+  flex-shrink: 0;
+}
+
+.ability-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ability-name {
+  font-size: 31rpx;
+  font-weight: 700;
+  color: #0f172a;
+  text-transform: capitalize;
+  line-height: 1.25;
+}
+
+.ability-sub {
+  font-size: 22rpx;
+  color: #94a3b8;
+  margin-top: 2rpx;
+}
+
+.empty-abilities {
+  font-size: 26rpx;
+  color: #64748b;
+  padding: 28rpx;
+  background-color: #f8fafc;
+  border-radius: 16rpx;
+  text-align: center;
+}
+
+.empty-detail {
+  padding: 56rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.empty-detail-img {
+  width: 220rpx;
+  height: 220rpx;
+  margin-bottom: 16rpx;
+}
+
+.empty-detail-title {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8rpx;
+}
+
+.empty-detail-desc {
+  font-size: 26rpx;
+  color: #64748b;
+}
+
+/* Override WeChat style: "v2" button:not([size=mini]) width/padding defaults */
+button.return-btn {
+  width: 100% !important;
+  height: 92rpx;
+  margin: 0;
+  padding: 0 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 22rpx;
+  box-shadow: 0 12rpx 26rpx rgba(30, 27, 75, 0.24);
+}
+
+button.return-btn:active {
+  opacity: 0.9;
+}

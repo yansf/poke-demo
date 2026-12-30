@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#1e1b4b",
+    "navigationBarTitleText": "PokéDex Search",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f1f4fb"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

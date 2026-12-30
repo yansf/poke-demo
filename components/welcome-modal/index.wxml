@@ -1,0 +1,36 @@
+<view
+  wx:if="{{visible}}"
+  class="modal-mask"
+  catchtouchmove="preventTouchMove"
+>
+  <view class="modal-card">
+    <view class="modal-hero">
+      <image class="modal-hero-img" src="/assets/hero-banner.jpg" mode="aspectFill" />
+      <view class="modal-hero-scrim"></view>
+      <view class="modal-hero-content">
+        <view class="modal-title">Welcome to PokéDex</view>
+      </view>
+    </view>
+
+    <view class="modal-body">
+      <view class="modal-text">Explore Pokémon species, vibrant color themes, official artwork, and abilities.</view>
+
+      <view class="modal-tips">
+        <view class="modal-tip-row">
+          <view class="tip-dot tip-dot--indigo">🔎</view>
+          <view class="tip-text">Fuzzy-search any species (e.g. char, pika, eevee)</view>
+        </view>
+        <view class="modal-tip-row">
+          <view class="tip-dot tip-dot--amber">🎨</view>
+          <view class="tip-text">Cards reflect each species' official PokéAPI color</view>
+        </view>
+        <view class="modal-tip-row">
+          <view class="tip-dot tip-dot--rose">⚡</view>
+          <view class="tip-text">Tap any Pokémon chip to view artwork, abilities</view>
+        </view>
+      </view>
+
+      <button class="modal-btn" bindtap="handleConfirm">Get Started</button>
+    </view>
+  </view>
+</view>

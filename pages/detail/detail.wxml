@@ -1,0 +1,108 @@
+<!-- pages/detail/detail.wxml -->
+<view class="container detail-container">
+  <view wx:if="{{pokemon}}" class="detail-card">
+    <!-- Hero banner styled with the species color & modern gradient -->
+    <view
+      class="detail-hero"
+      style="background-color: {{colorTheme.backgroundColor}}; background-image: {{colorTheme.gradient}}; color: {{colorTheme.textColor}}; box-shadow: 0 18rpx 38rpx {{colorTheme.shadowColor}};"
+    >
+      <image class="hero-watermark" src="/assets/pokeball-watermark.svg" mode="aspectFit" />
+
+      <view class="banner-top">
+        <view
+          wx:if="{{pokemon.id}}"
+          class="banner-id"
+          style="background-color: {{colorTheme.chipBg}}; color: {{colorTheme.chipText}}; border-color: {{colorTheme.chipBorder}};"
+        >#{{pokemon.id}}</view>
+        <view
+          wx:if="{{pokemon.colorName}}"
+          class="banner-color"
+          style="background-color: {{colorTheme.chipBg}}; color: {{colorTheme.chipText}}; border-color: {{colorTheme.chipBorder}};"
+        >{{pokemon.colorName}}</view>
+      </view>
+
+      <!-- Centered official Pokémon artwork -->
+      <view class="hero-artwork-wrap">
+        <view class="hero-artwork-orb" style="background-color: {{colorTheme.orbBg}};">
+          <image
+            class="hero-artwork"
+            src="{{artworkUrl}}"
+            mode="aspectFit"
+            binderror="handleArtworkError"
+          />
+        </view>
+      </view>
+
+      <view class="banner-name">{{pokemon.name}}</view>
+
+      <view class="banner-pills">
+        <view
+          wx:if="{{pokemon.speciesName}}"
+          class="meta-pill"
+          style="background-color: {{colorTheme.chipBg}}; color: {{colorTheme.chipText}}; border-color: {{colorTheme.chipBorder}};"
+        >Species: {{pokemon.speciesName}}</view>
+        <view
+          class="meta-pill"
+          style="background-color: {{colorTheme.chipBg}}; color: {{colorTheme.chipText}}; border-color: {{colorTheme.chipBorder}};"
+        >{{pokemon.abilities.length}} Abilities</view>
+      </view>
+    </view>
+
+    <!-- Floating detail sheet -->
+    <view class="detail-sheet">
+      <!-- Capture rate gauge -->
+      <view
+        wx:if="{{pokemon.captureRate !== null && pokemon.captureRate !== undefined}}"
+        class="stat-panel"
+      >
+        <view class="stat-header">
+          <view class="stat-title">Capture Rate</view>
+          <view class="stat-score" style="color: {{colorTheme.accentText}};">{{pokemon.captureRate}} / 255</view>
+        </view>
+        <view class="stat-track">
+          <view
+            class="stat-fill"
+            style="width: {{pokemon.captureRatePercent}}%; background-color: {{colorTheme.accent}};"
+          ></view>
+        </view>
+      </view>
+
+      <!-- Abilities list -->
+      <view class="section-header">
+        <view class="section-title">Abilities</view>
+        <view
+          class="section-count"
+          style="background-color: {{colorTheme.accentSoft}}; color: {{colorTheme.accentText}};"
+        >{{pokemon.abilities.length}}</view>
+      </view>
+
+      <view wx:if="{{pokemon.abilities.length > 0}}" class="abilities-list">
+        <view
+          wx:for="{{pokemon.abilities}}"
+          wx:key="*this"
+          class="ability-item"
+        >
+          <view
+            class="ability-index"
+            style="background-color: {{colorTheme.accentSoft}}; color: {{colorTheme.accentText}};"
+          >{{index + 1}}</view>
+          <view class="ability-content">
+            <view class="ability-name">{{item}}</view>
+            <view class="ability-sub">Pokémon Ability</view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:else class="empty-abilities">No ability data available for this Pokémon.</view>
+    </view>
+  </view>
+
+  <view wx:else class="detail-card empty-detail">
+    <image class="empty-detail-img" src="/assets/empty-search.jpg" mode="aspectFit" />
+    <view class="empty-detail-title">No Pokémon Selected</view>
+    <view class="empty-detail-desc">Return to the search page to pick a Pokémon.</view>
+  </view>
+
+  <!-- Return button preserving search state -->
+  <button class="return-btn" bindtap="handleReturn">← Return to Search Results</button>
+</view>

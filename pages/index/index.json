@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Pokémon Search",
+  "usingComponents": {
+    "welcome-modal": "/components/welcome-modal/index"
+  }
+}
